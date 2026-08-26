@@ -1,32 +1,31 @@
-"use client"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+"use client";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import Link from "next/link"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import Link from "next/link";
 import { useForm } from "@tanstack/react-form";
-import { signInSchema } from "@/lib/auth/auth-schema"
-import { useRouter, useSearchParams } from "next/navigation"
-import { useSession, useSignIn } from "@/lib/auth/create-auth-client"
-import { useEffect } from "react"
+import { signInSchema } from "@/lib/auth/auth-schema";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useSession, useSignIn } from "@/lib/auth/create-auth-client";
+import { useEffect } from "react";
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-
   const router = useRouter();
   const searchParams = useSearchParams();
   const from = searchParams.get("from") ?? "/";
@@ -36,7 +35,7 @@ export function LoginForm({
       // runs AFTER token is stored + session cached, so the guard won't bounce us
       router.replace(from);
     },
-  })
+  });
 
   // if already login then move back to the user
   const { data: session, isPending } = useSession();
@@ -52,17 +51,15 @@ export function LoginForm({
       password: "",
     },
 
-
     validators: {
-      onChange: signInSchema
+      onChange: signInSchema,
     },
 
     onSubmit: async ({ value }) => {
       console.log(value);
       signIn.mutate(value);
-    }
-  })
-
+    },
+  });
 
   const showError = (field: any) =>
     field.state.meta.isTouched && field.state.meta.errors[0];
@@ -112,9 +109,7 @@ export function LoginForm({
                 {(field) => (
                   <Field>
                     <div className="flex items-center">
-                      <FieldLabel htmlFor={field.name}>
-                        Password
-                      </FieldLabel>
+                      <FieldLabel htmlFor={field.name}>Password</FieldLabel>
                     </div>
 
                     <Input
@@ -147,5 +142,5 @@ export function LoginForm({
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

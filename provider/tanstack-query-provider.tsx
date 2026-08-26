@@ -30,7 +30,7 @@ export default function TanStackQueryProviders({ children, dehydratedState }: Ta
             {/* <HydrationBoundary state={dehydrate(queryClient)}> */}
             <HydrationBoundary state={dehydratedState}>
                 {children}
-                {/* <ReactQueryDevtools /> */}
+                <ReactQueryDevtools />
             </HydrationBoundary>
         </QueryClientProvider>
     )
