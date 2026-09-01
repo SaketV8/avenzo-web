@@ -21,14 +21,14 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, CalendarDays, Sparkles, MapPin } from "lucide-react";
 
 export default function Home() {
-  const {
-    data: session,
-    isPending: sessionPending,
-    error: sessionError,
-  } = useRequireAuth({
-    redirectTo: (pathname) =>
-      `/auth/login?from=${encodeURIComponent(pathname)}`,
-  });
+  // const {
+  //   data: session,
+  //   isPending: sessionPending,
+  //   error: sessionError,
+  // } = useRequireAuth({
+  //   redirectTo: (pathname) =>
+  //     `/auth/login?from=${encodeURIComponent(pathname)}`,
+  // });
 
   const { data: events, isPending, error } = useQuery(eventsQueryOptions);
   const router = useRouter();
